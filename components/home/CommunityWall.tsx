@@ -1,30 +1,38 @@
 'use client'
 
-import PolaroidCard from '@/components/scrapbook/PolaroidCard'
-import InkReveal from '@/components/ui/InkReveal'
-import HandwrittenText from '@/components/ui/HandwrittenText'
-
-const QUOTES = [
-  { quote: 'Talking here was the first time I felt truly heard.',      author: 'A.', color: '#1D5BA8', rotate: -5,  delay: 0,    floating: true  },
-  { quote: 'The breathing exercise at 2am saved me.',                  author: 'M.', color: '#C8373C', rotate: 3,   delay: 0.1,  floating: false },
-  { quote: 'I didn\'t know how to ask for help. This felt different.', author: 'S.', color: '#7A5A9A', rotate: -2,  delay: 0.2,  floating: false },
-  { quote: 'The workshop on anxiety changed how I understand myself.', author: 'R.', color: '#2A8A5A', rotate: 6,   delay: 0.05, floating: true  },
-  { quote: 'Coming back here whenever I need to reset.',               author: 'J.', color: '#1D5BA8', rotate: -4,  delay: 0.25, floating: false },
-  { quote: 'Something about this place just feels human.',             author: 'T.', color: '#C85010', rotate: 2,   delay: 0.15, floating: false },
+const NODES = [
+  {
+    text: 'Real stories, real struggles—no polished highlight reels, just honest journeys.',
+    top: '5%', left: '2%',
+    lineX2: 220, lineY2: 120,
+  },
+  {
+    text: 'Progress over perfection. Healing happens in layers, not overnight.',
+    top: '5%', right: '2%',
+    lineX2: 380, lineY2: 120,
+  },
+  {
+    text: 'A safe space where vulnerability is strength and all emotions are valid.',
+    bottom: '5%', left: '2%',
+    lineX2: 220, lineY2: 280,
+  },
+  {
+    text: "You're not alone. Shared unfinished beauty beats isolated perfection.",
+    bottom: '5%', right: '2%',
+    lineX2: 380, lineY2: 280,
+  },
 ]
 
-function DoodleHeart({ x, y, size = 16, opacity = 0.18 }: { x: number; y: number; size?: number; opacity?: number }) {
+// Person stick figure icon for center
+function PersonIcon() {
   return (
-    <svg
-      aria-hidden="true"
-      className="absolute pointer-events-none"
-      style={{ left: `${x}%`, top: `${y}%`, width: size, height: size, opacity }}
-      viewBox="0 0 16 16"
-    >
-      <path
-        d="M8,14 C8,14 1,9 1,5 C1,2.5 3,1 5,1 C6.5,1 7.5,2 8,3 C8.5,2 9.5,1 11,1 C13,1 15,2.5 15,5 C15,9 8,14 8,14 Z"
-        fill="none" stroke="var(--color-red-pen)" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"
-      />
+    <svg width="36" height="48" viewBox="0 0 36 48" fill="none" aria-hidden="true">
+      <circle cx="18" cy="10" r="7" stroke="#111" strokeWidth="1.5" />
+      <line x1="18" y1="17" x2="18" y2="36" stroke="#111" strokeWidth="1.5" strokeLinecap="round" />
+      <line x1="18" y1="24" x2="8"  y2="32" stroke="#111" strokeWidth="1.5" strokeLinecap="round" />
+      <line x1="18" y1="24" x2="28" y2="32" stroke="#111" strokeWidth="1.5" strokeLinecap="round" />
+      <line x1="18" y1="36" x2="10" y2="48" stroke="#111" strokeWidth="1.5" strokeLinecap="round" />
+      <line x1="18" y1="36" x2="26" y2="48" stroke="#111" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
   )
 }
@@ -32,48 +40,148 @@ function DoodleHeart({ x, y, size = 16, opacity = 0.18 }: { x: number; y: number
 export default function CommunityWall() {
   return (
     <section
-      className="relative py-32 px-4 overflow-hidden corkboard"
-      aria-label="Community voices"
+      style={{
+        background: '#ffffff',
+        padding: '80px 24px 60px',
+        borderTop: '1px solid #eee',
+        overflow: 'hidden',
+      }}
+      aria-label="Community values"
     >
-      {/* Dark overlay for readability */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none"
-        style={{ background: 'rgba(30,18,8,0.22)' }}
-      />
+      <div style={{ maxWidth: 900, margin: '0 auto' }}>
+        {/* Mind map container — SVG + absolutely positioned nodes */}
+        <div style={{ position: 'relative', width: '100%', minHeight: 440 }}>
+          {/* SVG lines connecting center to nodes */}
+          <svg
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              overflow: 'visible',
+              pointerEvents: 'none',
+            }}
+            viewBox="0 0 600 400"
+            preserveAspectRatio="xMidYMid meet"
+          >
+            {/* Lines from center (300,200) to approximate node centers */}
+            <line x1="300" y1="200" x2="120" y2="90"  stroke="#ccc" strokeWidth="1" strokeDasharray="4 4" />
+            <line x1="300" y1="200" x2="480" y2="90"  stroke="#ccc" strokeWidth="1" strokeDasharray="4 4" />
+            <line x1="300" y1="200" x2="120" y2="310" stroke="#ccc" strokeWidth="1" strokeDasharray="4 4" />
+            <line x1="300" y1="200" x2="480" y2="310" stroke="#ccc" strokeWidth="1" strokeDasharray="4 4" />
+          </svg>
 
-      {/* Decorative doodles */}
-      <DoodleHeart x={5}  y={10} size={14} opacity={0.35} />
-      <DoodleHeart x={92} y={18} size={20} opacity={0.28} />
-      <DoodleHeart x={14} y={82} size={12} opacity={0.32} />
-      <DoodleHeart x={86} y={76} size={16} opacity={0.3}  />
-      <DoodleHeart x={50} y={4}  size={10} opacity={0.25} />
+          {/* Center node */}
+          <div style={{
+            position: 'absolute',
+            top: '50%',
+            left: '50%',
+            transform: 'translate(-50%, -50%)',
+            width: 80,
+            height: 80,
+            border: '2px solid #111',
+            borderRadius: '50%',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            background: '#fff',
+            zIndex: 2,
+          }}>
+            <PersonIcon />
+          </div>
 
-      <div className="max-w-6xl mx-auto space-y-16 relative z-10">
-        <InkReveal>
-          <HandwrittenText as="h2" underlineColor="var(--color-washi-peach)" className="text-4xl md:text-5xl">
-            <span style={{ color: 'var(--color-paper-white)' }}>You&apos;re not alone</span>
-          </HandwrittenText>
-          <p className="font-body mt-4 max-w-md" style={{ color: 'rgba(253,251,244,0.75)', fontSize: '1.05rem' }}>
-            Voices from the community. Real words. Real relief.
-          </p>
-        </InkReveal>
-
-        {/* Polaroid masonry grid */}
-        <div className="columns-1 sm:columns-2 lg:columns-3 gap-10 space-y-10">
-          {QUOTES.map((q, i) => (
-            <div key={i} className="break-inside-avoid mb-10">
-              <PolaroidCard
-                quote={q.quote}
-                author={q.author}
-                color={q.color}
-                rotate={q.rotate}
-                delay={q.delay}
-                floating={q.floating}
-              />
+          {/* Satellite nodes */}
+          {/* Top-left */}
+          <div style={{ position: 'absolute', top: '2%', left: '0%', width: 175 }}>
+            <div style={{
+              border: '1px dashed #aaa',
+              borderRadius: '50%',
+              padding: '18px 16px',
+              textAlign: 'center',
+            }}>
+              <p style={{
+                fontFamily: '"Special Elite", "Courier New", monospace',
+                fontSize: '0.7rem',
+                color: '#555',
+                lineHeight: 1.6,
+              }}>
+                Real stories, real struggles—no polished highlight reels, just honest journeys.
+              </p>
             </div>
-          ))}
+          </div>
+
+          {/* Top-right */}
+          <div style={{ position: 'absolute', top: '2%', right: '0%', width: 175 }}>
+            <div style={{
+              border: '1px dashed #aaa',
+              borderRadius: '50%',
+              padding: '18px 16px',
+              textAlign: 'center',
+            }}>
+              <p style={{
+                fontFamily: '"Special Elite", "Courier New", monospace',
+                fontSize: '0.7rem',
+                color: '#555',
+                lineHeight: 1.6,
+              }}>
+                Progress over perfection. Healing happens in layers, not overnight.
+              </p>
+            </div>
+          </div>
+
+          {/* Bottom-left */}
+          <div style={{ position: 'absolute', bottom: '2%', left: '0%', width: 175 }}>
+            <div style={{
+              border: '1px dashed #aaa',
+              borderRadius: '50%',
+              padding: '18px 16px',
+              textAlign: 'center',
+            }}>
+              <p style={{
+                fontFamily: '"Special Elite", "Courier New", monospace',
+                fontSize: '0.7rem',
+                color: '#555',
+                lineHeight: 1.6,
+              }}>
+                A safe space where vulnerability is strength and all emotions are valid.
+              </p>
+            </div>
+          </div>
+
+          {/* Bottom-right */}
+          <div style={{ position: 'absolute', bottom: '2%', right: '0%', width: 175 }}>
+            <div style={{
+              border: '1px dashed #aaa',
+              borderRadius: '50%',
+              padding: '18px 16px',
+              textAlign: 'center',
+            }}>
+              <p style={{
+                fontFamily: '"Special Elite", "Courier New", monospace',
+                fontSize: '0.7rem',
+                color: '#555',
+                lineHeight: 1.6,
+              }}>
+                You&apos;re not alone. Shared unfinished beauty beats isolated perfection.
+              </p>
+            </div>
+          </div>
         </div>
+
+        {/* Bottom text */}
+        <p style={{
+          fontFamily: '"Special Elite", "Courier New", monospace',
+          fontSize: '0.88rem',
+          color: '#555',
+          textAlign: 'center',
+          marginTop: 32,
+          lineHeight: 1.8,
+        }}>
+          Together, we prove that{' '}
+          <strong style={{ color: '#111', fontWeight: 700 }}>collective unfinished beauty</strong>
+          {' '}is stronger than individual perfection.
+        </p>
       </div>
     </section>
   )

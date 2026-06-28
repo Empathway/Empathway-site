@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import '@/styles/globals.css'
 import FloatingNav from '@/components/navigation/FloatingNav'
 import ScrollProgress from '@/components/navigation/ScrollProgress'
-import CursorGlow from '@/components/ui/CursorGlow'
 import LenisProvider from '@/components/ui/LenisProvider'
+import LoadingScreen from '@/components/ui/LoadingScreen'
 
 export const metadata: Metadata = {
   title: 'Empathway — A mental wellness space',
@@ -17,9 +17,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="h-full">
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col" style={{ background: '#ffffff', color: '#111111' }}>
         <LenisProvider>
-          <CursorGlow />
+          <LoadingScreen />
           <ScrollProgress />
           <FloatingNav />
           <main className="flex-1">{children}</main>

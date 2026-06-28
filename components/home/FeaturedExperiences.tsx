@@ -1,89 +1,114 @@
 'use client'
 
-import ScrapbookCard from '@/components/scrapbook/ScrapbookCard'
-import InkReveal from '@/components/ui/InkReveal'
-import HandwrittenText from '@/components/ui/HandwrittenText'
-
-const CARDS = [
+const VALUES = [
   {
-    title: 'Talk to someone',
-    description: 'Our AI companion listens without judgement. Share what\'s on your mind — in your own words, at your own pace.',
-    emoji: '💬',
-    href: '/chat',
-    rotate: -3,
-    delay: 0,
-    accent: 'var(--color-blue-ink)',
+    title: 'Embrace Imperfection',
+    description: 'Growth lives in the unfinished, the wobbly, the beautifully flawed.',
+    icon: (
+      <svg width="52" height="52" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+        <circle cx="26" cy="26" r="20" stroke="#111" strokeWidth="1.5" strokeDasharray="3 3" />
+        <circle cx="26" cy="26" r="12" stroke="#111" strokeWidth="1" />
+      </svg>
+    ),
   },
   {
-    title: 'Find your calm',
-    description: 'Breathing exercises, grounding cards, focus timers. A decompression space designed to slow your nervous system.',
-    emoji: '🌿',
-    href: '/reset',
-    rotate: 2,
-    delay: 0.15,
-    accent: 'var(--color-cyan)',
+    title: 'Authentic Connections',
+    description: 'Real bonds form through shared vulnerability, not polished facades.',
+    icon: (
+      <svg width="52" height="52" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+        <circle cx="18" cy="26" r="8" stroke="#111" strokeWidth="1.5" />
+        <circle cx="34" cy="26" r="8" stroke="#111" strokeWidth="1.5" />
+        <circle cx="18" cy="26" r="3" stroke="#111" strokeWidth="1" />
+        <circle cx="34" cy="26" r="3" stroke="#111" strokeWidth="1" />
+      </svg>
+    ),
   },
   {
-    title: 'Join a session',
-    description: 'Community workshops on topics that matter — anxiety, grief, identity. Facilitated, warm, and genuinely useful.',
-    emoji: '✨',
-    href: '/workshops',
-    rotate: -1.5,
-    delay: 0.3,
-    accent: 'var(--color-red-pen)',
+    title: 'Mindful Progress',
+    description: 'Every trembling step forward matters, even when it feels incomplete.',
+    icon: (
+      <svg width="52" height="52" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+        <polyline points="10,38 20,28 28,32 42,16" stroke="#111" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        <polyline points="36,16 42,16 42,22" stroke="#111" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
   },
 ]
 
 export default function FeaturedExperiences() {
   return (
     <section
-      className="relative py-32 px-4 overflow-hidden"
-      style={{ background: 'var(--color-paper-aged)' }}
-      aria-label="Featured experiences"
+      style={{
+        background: '#ffffff',
+        padding: '80px 24px',
+        borderTop: '1px solid #eee',
+      }}
+      aria-label="Core values"
     >
-      {/* Torn top edge */}
-      <div
-        aria-hidden="true"
-        className="absolute top-0 left-0 right-0 pointer-events-none"
-        style={{ height: 48 }}
-      >
-        <svg viewBox="0 0 1440 48" preserveAspectRatio="none" className="w-full h-full">
-          <path
-            d="M0,32 C80,10 160,48 240,28 C320,8 400,44 480,24 C560,4 640,44 720,24 C800,4 880,42 960,24 C1040,6 1120,46 1200,28 C1280,10 1360,44 1440,28 L1440,0 L0,0 Z"
-            fill="var(--color-paper)"
-          />
-        </svg>
-      </div>
-
-      <div className="max-w-5xl mx-auto space-y-16 pt-8">
-        <InkReveal>
-          <HandwrittenText as="h2" underlineColor="var(--color-blue-ink)" className="text-4xl md:text-5xl">
-            Find your space
-          </HandwrittenText>
-          <p className="font-body mt-5 max-w-md" style={{ color: 'var(--color-ink-muted)', fontSize: '1.05rem' }}>
-            Three doors. All of them safe.
+      <div style={{ maxWidth: 900, margin: '0 auto' }}>
+        {/* Section header */}
+        <div style={{ marginBottom: 16, borderBottom: '1px solid #eee', paddingBottom: 20 }}>
+          <h2 style={{
+            fontFamily: '"Special Elite", "Courier New", monospace',
+            fontSize: 'clamp(1.4rem, 3vw, 2rem)',
+            fontWeight: 400,
+            color: '#111',
+            letterSpacing: '0.01em',
+            marginBottom: 8,
+          }}>
+            Our Core Values
+          </h2>
+          <p style={{
+            fontFamily: '"Special Elite", "Courier New", monospace',
+            fontSize: '0.85rem',
+            color: '#888',
+            letterSpacing: '0.02em',
+          }}>
+            Three truths that guide our unfinished, evolving journey
           </p>
-        </InkReveal>
+          {/* Thin divider */}
+          <div style={{ width: 120, height: 1, background: '#ccc', marginTop: 16 }} />
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
-          {CARDS.map((card) => (
-            <ScrapbookCard key={card.href} {...card} />
+        {/* Cards */}
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+          gap: 0,
+        }}>
+          {VALUES.map((v, i) => (
+            <div
+              key={i}
+              style={{
+                border: '1px solid #ddd',
+                borderLeft: i > 0 ? 'none' : '1px solid #ddd',
+                padding: '36px 28px',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 16,
+              }}
+            >
+              <div style={{ opacity: 0.85 }}>{v.icon}</div>
+              <h3 style={{
+                fontFamily: '"Playfair Display", Georgia, serif',
+                fontSize: '1.15rem',
+                fontWeight: 700,
+                color: '#111',
+                letterSpacing: '-0.01em',
+              }}>
+                {v.title}
+              </h3>
+              <p style={{
+                fontFamily: '"Special Elite", "Courier New", monospace',
+                fontSize: '0.82rem',
+                color: '#777',
+                lineHeight: 1.7,
+              }}>
+                {v.description}
+              </p>
+            </div>
           ))}
         </div>
-      </div>
-
-      {/* Torn bottom edge */}
-      <div
-        aria-hidden="true"
-        className="absolute bottom-0 left-0 right-0 pointer-events-none"
-        style={{ height: 48 }}
-      >
-        <svg viewBox="0 0 1440 48" preserveAspectRatio="none" className="w-full h-full">
-          <path
-            d="M0,16 C80,38 160,4 240,24 C320,44 400,8 480,28 C560,48 640,8 720,28 C800,48 880,10 960,30 C1040,50 1120,12 1200,28 C1280,44 1360,10 1440,24 L1440,48 L0,48 Z"
-            fill="var(--color-paper)"
-          />
-        </svg>
       </div>
     </section>
   )
